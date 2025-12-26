@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коммерческое предложение - Обрезка копыт КРС</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; }
+        .header { background: linear-gradient(135deg, #2d5016 0%, #4a7c2c 100%); color: white; padding: 40px 20px; text-align: center; }
+        .logo { font-size: 2.5em; font-weight: bold; margin-bottom: 10px; }
+        .subtitle { font-size: 1.2em; margin-bottom: 20px; }
+        .contact { font-size: 0.9em; }
+        .benefits { display: flex; justify-content: space-around; padding: 40px 20px; background: #f5f5f5; flex-wrap: wrap; }
+        .benefit { background: rgba(255,255,255,0.9); padding: 30px; border-radius: 15px; margin: 10px; max-width: 300px; }
+        .benefit-title { color: #f4a623; font-size: 1.3em; margin-bottom: 15px; }
+        .pricing { padding: 40px 20px; text-align: center; }
+        .price-title { font-size: 2em; margin-bottom: 30px; }
+        .price-cards { display: flex; justify-content: space-around; flex-wrap: wrap; }
+        .price-card { border: 2px solid #ddd; border-radius: 10px; padding: 30px; margin: 10px; max-width: 300px; }
+        .form { background: #2d5016; color: white; padding: 40px 20px; text-align: center; }
+        .form input, .form textarea { width: 100%; max-width: 400px; padding: 10px; margin: 10px 0; border-radius: 5px; border: none; }
+        .form button { background: #f4a623; color: white; padding: 15px 40px; border: none; border-radius: 5px; font-size: 1.1em; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">🐄 КОПЫТНЫЙ ДОКТОР</div>
+        <div class="subtitle">Профессиональная обработка копыт КРС</div>
+        <div class="contact">426035, Удмуртская Республика, г. Ижевск<br>ул. Авангардная 11, оф. 31<br>ИНН/КПП 1800001990/180001001</div>
+    </div>
+
+    <div class="benefits">
+        <div class="benefit">
+            <div class="benefit-title">💰 Цена: от 600 руб./голова</div>
+            <p>Самая выгодная стоимость на рынке при высочайшем качестве услуг</p>
+        </div>
+        <div class="benefit">
+            <div class="benefit-title">📈 +450 л/лактация</div>
+            <p>Увеличение надоев на 300-450 литров от одной коровы после обработки</p>
+        </div>
+        <div class="benefit">
+            <div class="benefit-title">💃 60% выздоровление</div>
+            <p>Более 60% животных выздоравливают уже после первой повязки</p>
+        </div>
+    </div>
+
+    <div class="pricing">
+        <h2 class="price-title">СТОИМОСТЬ УСЛУГ</h2>
+        <div class="price-cards">
+            <div class="price-card">
+                <h3>Функциональная обрезка копыт</h3>
+                <h2>600 руб./голова</h2>
+            </div>
+            <div class="price-card">
+                <h3>Доставка оборудования</h3>
+                <h2>7 000 руб.</h2>
+                <p>Доставка одного станка</p>
+            </div>
+            <div class="price-card">
+                <h3>Дополнительные услуги</h3>
+                <p>Наложение повязки - 300 руб./шт.</p>
+                <p>Наложение каблука - 300 руб./шт.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="form">
+        <h2>ОСТАВЬТЕ ЗАЯВКУ</h2>
+        <form id="contactForm">
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            <input type="tel" name="phone" placeholder="Телефон" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <textarea name="message" rows="4" placeholder="Сообщение"></textarea>
+            <button type="submit">ОТПРАВИТЬ</button>
+        </form>
+        <div id="successEl" style="display:none; margin-top:20px; padding:15px; background:#4a7c2c; border-radius:5px;">Спасибо! Ваша заявка отправлена.</div>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var form = this;
+            var name = form.name.value;
+            var phone = form.phone.value;
+            var email = form.email.value;
+            var message = form.message.value;
+            var subject = 'Заявка с сайта';
+            var body = 'Имя: ' + name + '\nТелефон: ' + phone + '\nСообщение: ' + message;
+            var mailtoLink = 'mailto:kopytny1_doctor@mail.ru?subject=' + subject + '&body=' + body;
+            window.location.href = mailtoLink;
+            document.getElementById('successEl').style.display = 'block';
+            this.reset();
+        });
+    </script>
+</body>
+</html>
